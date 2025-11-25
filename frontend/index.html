@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Глобальный счётчик клавиш</title>
+<style>
+body {
+    background: linear-gradient(135deg,#4e54c8,#8f94fb);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 80px;
+    color: white;
+    user-select: none; /* отключаем выделение текста */
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.counter-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* расстояние между элементами */
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.counter {
+    font-size: 120px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    min-width: 200px;
+}
+.key-label {
+    font-size: 48px;
+    user-select: none;
+}
+</style>
+</head>
+<body>
+<h1>Используйте клавиши</h1>
+
+<div class="counter-wrapper">
+    <div class="key-label">A +</div>
+    <div class="counter" id="counter">0</div>
+    <div class="key-label">S -</div>
+</div>
+
+<script>
+const counterEl = document.getElementById("counter");
+const ws = new WebSocket("ws://localhost:3000");
+
+// Получаем новые значения от сервера
+ws.onmessage = (msg) => {
+    counterEl.textContent = msg.data;
+};
+</script>
+</body>
+</html>
