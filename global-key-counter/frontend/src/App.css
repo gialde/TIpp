@@ -1,0 +1,74 @@
+/* Общий фон */
+.App {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  user-select: none;
+  padding: 20px;
+}
+
+/* Заголовок */
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Основной блок */
+main {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Счётчик */
+.counter {
+  font-size: 120px;
+  font-weight: bold;
+  padding: 40px 60px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  min-width: 250px;
+}
+
+/* Метки клавиш */
+.key-label {
+  font-size: 48px;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s, background 0.2s;
+}
+
+/* Эффект при наведении */
+.key-label:hover {
+  transform: scale(1.1);
+  background: rgba(255,255,255,0.2);
+}
+
+/* Футер */
+footer {
+  margin-top: 50px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
