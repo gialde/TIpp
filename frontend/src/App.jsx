@@ -1,59 +1,31 @@
-const { GlobalKeyboardListener } = require("node-global-key-listener");
-const WebSocket = require("ws");
-const http = require("http");
-const path = require("path");
-const fs = require("fs");
-const { exec } = require("child_process");
+import React, { useEffect, useState } from "react";
+import "./App.css";
 
-const PORT = 3000;
+function App() {
+  const [count, setCount] = useState(0);
 
-// --- HTTP сервер ---
-const server = http.createServer((req, res) => {
-    if (req.url === "/") {
-        fs.readFile(path.join(__dirname, "public", "index.html"), (err, html) => {
-            res.writeHead(200, { "Content-Type": "text/html" });
-            res.end(html);
-        });
-    }
-});
+  useEffect(() => {
+    const ws = new WebSocket("ws://localhost:3000"); // порт Node.js сервера
 
-// --- WebSocket сервер ---
-const wss = new WebSocket.Server({ server });
-let count = 0;
+    ws.onmessage = (msg) => {
+      setCount(Number(msg.data));
+    };
 
-// --- Глобальный слушатель клавиш ---
-const listener = new GlobalKeyboardListener();
+    ws.onerror = (err) => console.error("WebSocket ошибка:", err);
 
-listener.addListener(event => {
-    if (event.state === "DOWN") {
-        const key = event.name.toLowerCase();
+    return () => ws.close();
+  }, []);
 
-        // Пример: клавиша 'a' увеличивает, клавиша 's' уменьшает
-        if (key === "a") {
-            count++;
-        } else if (key === "s") {
-            count--;
-        } else {
-            return; // другие клавиши не трогаем
-        }
+  return (
+    <div className="App">
+      <h1>Используйте клавиши</h1>
+      <div className="counter-wrapper">
+        <div className="key-label">A +</div>
+        <div className="counter">{count}</div>
+        <div className="key-label">S -</div>
+      </div>
+    </div>
+  );
+}
 
-        // Отправляем новое значение всем клиентам
-        wss.clients.forEach(client => {
-            if (client.readyState === WebSocket.OPEN) {
-                client.send(count.toString());
-            }
-        });
-    }
-});
-
-// --- Запуск сервера и открытие браузера ---
-server.listen(PORT, () => {
-    const url = `http://localhost:${PORT}`;
-    const start =
-        process.platform === "darwin" ? "open" :
-        process.platform === "win32" ? "start" :
-        "xdg-open";
-
-    exec(`${start} ${url}`);
-});
-
+export default App;
